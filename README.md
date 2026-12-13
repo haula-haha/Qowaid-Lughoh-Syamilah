@@ -1,0 +1,2 @@
+# Qowaid-Lughoh-Syamilah
+Qowaid
