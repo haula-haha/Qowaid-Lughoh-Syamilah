@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>المفعول لأجله والمفعول فيه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap');
+:root{--navy:#26345f;--blue:#4268c5;--sky:#67c7d5;--pale:#edf3ff;--ice:#fbfaff;--white:#fff;--silver:#d5d9ef;--ink:#293653;--muted:#68758f;--violet:#8b68c9;--coral:#ef9b85;--mint:#70c6ad;--shadow:0 12px 32px rgba(48,57,105,.12)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 5%,#f8eefe 0,transparent 28%),radial-gradient(circle at 95% 18%,#e1f8f5 0,transparent 26%),linear-gradient(145deg,#fbfaff,#edf4ff);color:var(--ink);font-family:'Tajawal','Cairo',sans-serif}
+button{font:inherit;cursor:pointer;border:0}.app{max-width:1180px;margin:auto;min-height:100vh;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:white;padding:13px 18px;border-radius:18px;box-shadow:var(--shadow);position:sticky;top:8px;z-index:10}
+.brand{font-weight:800;font-size:18px}.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:10px 16px;border-radius:12px;background:var(--blue);color:white;font-weight:700;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.light{background:#e5f2ff;color:var(--navy)}.btn.outline{background:transparent;border:1px solid #a9c8e5;color:var(--navy)}.btn.small{padding:7px 11px;font-size:13px}
+main{padding:22px 0}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(125deg,#303d78 0%,#5869bd 48%,#59b7bd 100%);border-radius:26px;color:white;padding:45px 30px;display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:center;box-shadow:var(--shadow);overflow:hidden}
+.hero h1{font-family:'Amiri',serif;font-size:clamp(34px,5vw,58px);margin:0 0 10px}.hero p{font-size:17px;line-height:2;color:#e9f5ff;max-width:680px}.hero-art{font-size:110px;text-align:center;filter:drop-shadow(0 12px 15px #09203c66)}
+.section-title{font-family:'Amiri',serif;font-size:34px;color:#394b91;margin:5px 0 18px;text-shadow:0 2px 0 #fff}.sub{color:var(--muted);margin-top:-12px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:linear-gradient(155deg,#fff 0%,#fcfbff 100%);border:1px solid #e0e2f4;border-radius:19px;padding:20px;box-shadow:var(--shadow)}.nav-card{cursor:pointer;transition:.2s;min-height:142px}.nav-card:hover{transform:translateY(-4px);border-color:var(--sky)}.nav-card .emoji{font-size:30px}.nav-card h3{margin:8px 0 3px;color:var(--navy)}.nav-card p{margin:0;color:var(--muted);font-size:14px}
+.content-card{margin:14px 0}.content-card h3{color:#5965b2;margin-top:0}.arabic{font-family:'Amiri',serif;font-size:19px;line-height:2.05;color:#303b68}.content-card p,.content-card li,.rule,.rule p,.example,.example p,.branch .node,td,th,p,li{font-size:16px;line-height:1.9}
+.content-card h3,.card h3{font-size:18px;line-height:1.6}
+.content-card b,.content-card strong,.rule b,.example b,li b,td b{font-weight:800;color:#102b50}.example strong,.rule strong{font-weight:800;color:#102b50;background:#e6f2ff;border-radius:4px;padding:0 2px}.content-card p,.content-card li,.example,.example p,.rule,.rule p{font-size:16px;line-height:1.9}.rule{background:var(--pale);border-right:5px solid var(--blue);padding:14px 18px;border-radius:12px;margin:12px 0}
+.translation{display:none;background:#fff8e8;border:1px solid #f0d99e;padding:12px 15px;border-radius:12px;margin-top:10px;color:#664b14;line-height:1.8;direction:ltr;text-align:left;unicode-bidi:plaintext}.translation.show{display:block}
+.trans-btn{background:linear-gradient(120deg,#e9edff,#e5f8f4);color:#3b4c9a;border:1px solid #c9d5f2;border-radius:10px;padding:6px 11px;font-size:13px;margin:5px 0;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pill{display:inline-block;background:#e7f3ff;color:#1b5b91;border-radius:30px;padding:4px 12px;font-size:13px;font-weight:700}
+ul,ol{line-height:2}.example{border:1px solid #e2e3f5;background:linear-gradient(145deg,#fff,#f8f8ff);padding:16px;border-radius:15px;margin:12px 0;box-shadow:0 5px 16px rgba(73,83,145,.055)}.example .arabic{font-size:16px}.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}th,td{padding:13px;border-bottom:1px solid #e1edf7;text-align:right;vertical-align:top;line-height:1.8}th{background:#dceeff;color:var(--navy)}
+.map{display:flex;flex-direction:column;align-items:center;gap:12px}.map-root{background:var(--navy);color:white;padding:17px 28px;border-radius:16px;font-size:23px;font-family:'Amiri'}.map-branches{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}.branch{background:white;border:2px solid #c8e1f5;border-radius:18px;padding:18px;text-align:center}.branch h3{color:var(--blue);font-family:'Amiri';font-size:25px;margin:0}.branch .node{background:#f0f7ff;border-radius:10px;padding:9px;margin:8px 0}
+.quiz-q{font-size:21px;font-family:'Amiri';line-height:2}.option{display:block;width:100%;text-align:right;padding:12px 15px;border:1px solid #cbddec;border-radius:12px;background:white;margin:8px 0;color:var(--ink)}.option:hover{background:#edf7ff}.option.selected{border:2px solid var(--blue);background:#e8f4ff}.option.correct{background:#e6f7ee;border-color:#54a879}.option.wrong{background:#fff0ef;border-color:#d77970}.feedback{padding:12px;border-radius:12px;margin-top:10px;display:none}.feedback.show{display:block}.good{background:#e7f7ed;color:#1e6840}.bad{background:#fff0ef;color:#8b3029}
+.progress{height:9px;background:#e4edf5;border-radius:20px;overflow:hidden;margin:12px 0}.progress>span{height:100%;display:block;background:linear-gradient(90deg,var(--blue),var(--sky));width:0}
+.footer-nav{display:flex;justify-content:space-between;gap:10px;margin:24px 0 8px;flex-wrap:wrap}.hidden{display:none!important}.notice{background:#f2f8ff;border:1px dashed #9fc6e7;padding:13px;border-radius:13px;line-height:1.9}
+
+.lesson-tabs-wrap{background:linear-gradient(110deg,#f1efff,#eaf8f6);border:1px solid #dcdcf2;border-radius:18px;padding:14px;margin:0 0 18px;box-shadow:0 7px 20px rgba(67,77,145,.07)}
+.lesson-tabs-title{font-weight:800;color:#4856a0;margin:0 0 10px;font-size:15px}
+.lesson-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.lesson-tab{background:#fff;color:#52608c;border:1px solid #d8def1;border-radius:12px;padding:9px 13px;font-weight:700;font-size:14px;transition:.18s}
+.lesson-tab:hover{transform:translateY(-2px);border-color:#9b9cdb}
+.lesson-tab.active{background:linear-gradient(120deg,#5c65b8,#4a9fa8);color:#fff;border-color:transparent;box-shadow:0 5px 12px #626eb533}
+.lesson-panel{animation:fade .2s ease}
+.lesson-panel .content-card{margin:0}
+.lesson-panel-kicker{display:inline-block;background:#fceee8;color:#a85d4c;border-radius:20px;padding:4px 11px;font-size:13px;font-weight:800;margin-bottom:10px}
+.lesson-progress{font-size:12px;color:#707b9d;margin-top:9px}
+.content-card>h3{border-right:4px solid var(--mint);padding-right:10px}
+.example>b{color:#4b59a3}
+.example strong,.rule strong{background:#e5f4f5;color:#315d89;border-radius:5px;padding:1px 4px}
+.hero .pill{background:#f5eaff;color:#57468c}
+.nav-card:nth-child(4n+1){border-top:4px solid #7c83d2}.nav-card:nth-child(4n+2){border-top:4px solid #69bdb3}.nav-card:nth-child(4n+3){border-top:4px solid #e6a38c}.nav-card:nth-child(4n){border-top:4px solid #b39bdc}
+@media(max-width:700px){.lesson-tab{flex:1 1 calc(50% - 8px);text-align:center}.app{padding:10px}.hero{grid-template-columns:1fr;padding:28px 20px}.hero-art{font-size:70px}.two,.map-branches{grid-template-columns:1fr}header{position:static}.brand{font-size:15px}.header-actions .btn{padding:8px 10px;font-size:12px}.section-title{font-size:27px}td,th{padding:9px;font-size:16px}}
+
+.source-note{font-family:"Tajawal","Cairo",sans-serif!important;font-size:14px!important;color:#68758f!important;margin-top:3px;padding-top:5px;border-top:1px dashed #d9dfef}
+.lesson-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.lesson-tab{min-height:46px;white-space:normal;line-height:1.45}
+.lesson-tabs-title{font-size:16px}
+.lesson-panel>.content-card{border-top:4px solid #83bdb8}
+@media(max-width:700px){.lesson-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-tab{flex:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand">المفعول لأجله والمفعول فيه</div>
+<div class="header-actions">
+<button class="btn light small" onclick="go('home')">الرئيسية</button>
+<button class="btn light small" onclick="go('menu')">القائمة</button>
+</div>
+</header>
+<main>
+<section class="page active" id="home">
+<div class="hero">
+<div><span class="pill">مادة قواعد اللغة</span><h1>المفعول لأجله والمفعول فيه</h1>
+<p>رحلة تعليمية تفاعلية لفهم التعريفات والأقسام والأحكام النحوية، مع أمثلة وتطبيقات واختبار ذاتي.</p>
+<button class="btn light" onclick="go('menu')">ابدأ التعلّم ←</button>
+<button class="btn outline" onclick="toggle('guide')" style="color:white;border-color:#b8d8f2;margin-right:7px">إرشادات الاستخدام</button>
+</div>
+<div class="hero-art">📘<br/>✦</div>
+</div>
+<div class="card content-card hidden" id="guide"><h3>إرشادات الاستخدام</h3><ul><li>اختر قسمًا من القائمة التعليمية للانتقال إلى محتواه.</li><li>اضغط زر «ترجمة إلى الإندونيسية» لإظهار الترجمة، واضغطه مرة أخرى لإخفائها.</li><li>استخدم زري «التالي» و«السابق» للتنقل بين الأقسام.</li><li>أجب عن أسئلة الاختبار ثم اعرض نتيجتك النهائية.</li></ul></div>
+</section>
+<section class="page" id="menu">
+<h2 class="section-title">القائمة التعليمية</h2><p class="sub">اختر الموضوع الذي تريد دراسته.</p>
+<div class="grid">
+<div class="card nav-card" onclick="go('map')"><div class="emoji">🧭</div><h3>خريطة المفاهيم</h3><p>العلاقة بين المفعولين وأقسامهما.</p></div>
+<div class="card nav-card" onclick="go('liajlih')"><div class="emoji">📖</div><h3>المفعول لأجله</h3><p>التعريف والأنواع والأحكام والإعراب.</p></div>
+<div class="card nav-card" onclick="go('fiih')"><div class="emoji">⏳</div><h3>المفعول فيه</h3><p>ظرف الزمان وظرف المكان وأحكامهما.</p></div>
+<div class="card nav-card" onclick="go('compare')"><div class="emoji">⚖️</div><h3>المقارنة</h3><p>أوجه التشابه والاختلاف بينهما.</p></div>
+<div class="card nav-card" onclick="go('practice')"><div class="emoji">✍️</div><h3>التدريبات</h3><p>تطبيقات نحوية متنوعة من المادة.</p></div>
+<div class="card nav-card" onclick="startQuiz()"><div class="emoji">🎯</div><h3>الاختبار</h3><p>اختبر فهمك واحصل على نتيجتك.</p></div>
+<div class="card nav-card" onclick="go('summary')"><div class="emoji">📝</div><h3>الخلاصة</h3><p>أهم القواعد في نقاط موجزة.</p></div>
+<div class="card nav-card" onclick="go('refs')"><div class="emoji">📚</div><h3>المراجع</h3><p>المصادر المذكورة في المادة.</p></div>
+</div>
+</section>
+<section class="page" id="map">
+<h2 class="section-title">خريطة المفاهيم</h2>
+<div class="map">
+<div class="map-root">المفاعيل المنصوبة في هذا الدرس</div>
+<div class="map-branches">
+<div class="branch"><h3>المفعول لأجله</h3><div class="node">مصدر يبيّن سبب وقوع الفعل</div><div class="node">صريح / غير صريح</div><div class="node">مجرّد / مقترن بـ«أل» / مضاف</div><div class="node">الأصل فيه النصب، وقد يجرّ</div></div>
+<div class="branch"><h3>المفعول فيه (الظرف)</h3><div class="node">اسم يبيّن زمان الفعل أو مكانه</div><div class="node">ظرف الزمان / ظرف المكان</div><div class="node">مبهم / محدود</div><div class="node">متصرّف / غير متصرّف</div></div>
+</div>
+</div>
+<p class="notice">تجمع الخريطة التقسيمات الواردة في المادة: تقسيم المفعول لأجله باعتبار النصب والجر وباعتبار اللفظ، وتقسيم الظرف باعتبار النوع والإبهام والتحديد والتصرّف.</p>
+<div class="footer-nav"><button class="btn outline" onclick="go('menu')">السابق: القائمة</button><button class="btn" onclick="go('liajlih')">التالي: المفعول لأجله</button></div>
+</section>
+<section class="page" id="liajlih">
+<h2 class="section-title">المفعول لأجله</h2>
+<div class="card content-card"><h3>التعريفات عند العلماء</h3>
+<div class="example"><b>١. التعريف الأول</b><p class="arabic">المفعول له هو المصدر المذكور عِلّةً للحدث، شاركه في الزمان والفاعل.</p><p class="source-note">المرجع: شرح ابن الناظم على ألفية ابن مالك.</p><button class="trans-btn" onclick="toggleTranslation('t-l1a', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l1a">Maf'ul li-ajlih adalah masdar yang disebutkan sebagai alasan terjadinya suatu perbuatan, serta memiliki kesamaan waktu dan pelaku dengan perbuatan tersebut.</div></div>
+<div class="example"><b>٢. التعريف الثاني</b><p class="arabic">المفعول له (ويسمى المفعول لأجله، والمفعول من أجله) هو مصدر قلبي يذكر علة لحدث شاركه في الزمان والفاعل.</p><p class="source-note">المرجع: جامع الدروس العربية، الجزء الثالث.</p><button class="trans-btn" onclick="toggleTranslation('t-l1b', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l1b">Maf'ul li-ajlih (juga disebut maf'ul min ajlih) adalah masdar qalbi yang menjelaskan alasan terjadinya suatu perbuatan, dan memiliki kesamaan waktu serta pelaku dengan perbuatan tersebut.</div></div>
+<div class="example"><b>٣. التعريف الثالث</b><p class="arabic">المفعول من أجله هو الاسم المنصوب الذي يذكر بيانًا لسبب وقوع الفعل.</p><p class="source-note">المرجع: الآجرومية، باب المفعول من أجله.</p><button class="trans-btn" onclick="toggleTranslation('t-l1c', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l1c">Maf'ul min ajlih adalah isim yang dibaca nashab dan disebutkan untuk menjelaskan sebab terjadinya suatu fi'il.</div></div>
+<div class="example"><b>الخلاصة</b><p class="arabic">بناءً على هذه التعريفات، يمكن القول إن المفعول لأجله مصدرٌ، والأصل فيه أن يكون مصدرًا قلبيًّا منصوبًا، يُذكر لبيان سبب وقوع الفعل أو علّته، ويشترك مع عامله في الزمان والفاعل.</p><button class="trans-btn" onclick="toggleTranslation('t-l1d', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l1d">Berdasarkan ketiga definisi tersebut, dapat disimpulkan bahwa maf'ul li-ajlih adalah masdar yang pada dasarnya berupa masdar qalbi dan dibaca nashab. Fungsinya menjelaskan sebab atau alasan terjadinya suatu perbuatan, serta memiliki kesamaan waktu dan pelaku dengan fi'il yang diterangkannya.</div></div>
+</div>
+<div class="card content-card"><h3>أقسامه باعتبار النصب والجر</h3>
+<div class="example"><b>١. المفعول لأجله الصريح</b><p class="arabic">هو ما نُصب مباشرةً من غير أن يسبقه حرف جرٍّ يفيد التعليل.</p>
+<p class="arabic">قال تعالى: ﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ <strong>خَشْيَةَ</strong> إِمْلَاقٍ﴾ [الإسراء: ٣١].</p>
+<p class="arabic">الشرح: «خَشْيَةَ» مصدرٌ قلبيٌّ منصوبٌ على أنّه مفعولٌ لأجله، وهو مضافٌ، و«إِمْلَاقٍ» مضافٌ إليه مجرورٌ. وقد بيّنت كلمة «خَشْيَةَ» سبب النهي عن قتل الأولاد، وهو الخوف من الفقر.</p>
+<button class="trans-btn" onclick="toggleTranslation('t-l2', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l2">Disebut maf'ul li-ajlih sharih karena kata penyebab datang langsung tanpa didahului huruf jar. Pada ayat ini, «خَشْيَةَ» berarti rasa takut. Kata tersebut menjadi maf'ul li-ajlih manshub dengan fathah dan menjadi mudhaf, sedangkan «إِمْلَاقٍ» menjadi mudhaf ilaih majrur. Kata «خَشْيَةَ» menjelaskan sebab larangan membunuh anak, yaitu takut akan kemiskinan.</div>
+</div>
+<div class="example"><b>٢. المفعول لأجله غير الصريح</b><p class="arabic">هو ما سُبق بحرف جرٍّ يفيد التعليل، فلا يكون منصوبًا في اللفظ مباشرةً.</p>
+<p class="arabic">قال تعالى: ﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ <strong>مِنْ إِمْلَاقٍ</strong>﴾ [الأنعام: ١٥١].</p>
+<p class="arabic">الشرح: «مِنْ» حرف جرٍّ يفيد التعليل، و«إِمْلَاقٍ» اسمٌ مجرورٌ به. والجار والمجرور في محل نصب مفعول لأجله؛ لأنهما يبيّنان سبب النهي، وهو الفقر.</p>
+<button class="trans-btn" onclick="toggleTranslation('t-l3', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l3">Maf'ul li-ajlih ghair sharih didahului huruf jar yang menunjukkan sebab. Pada contoh ini, «مِنْ» adalah huruf jar bermakna sebab, sedangkan «إِمْلَاقٍ» adalah isim majrur. Gabungan jar-majrur tersebut berkedudukan mahal nashab sebagai maf'ul li-ajlih karena menjelaskan sebab larangan, yaitu kemiskinan.</div>
+</div>
+</div>
+<div class="card content-card"><h3>أقسامه باعتبار اللفظ</h3>
+<div class="example"><b>١. المجرّد من «أل» والإضافة</b>
+<p class="arabic">هو المصدر الذي لا تقترن به «أل» ولا يكون مضافًا، والأكثر فيه النصب.</p>
+<p class="arabic">قال تعالى: ﴿يَدْعُونَ رَبَّهُمْ <strong>خَوْفًا وَطَمَعًا</strong>﴾ [السجدة: ١٦].</p>
+<p class="arabic">الشرح: «خَوْفًا» و«طَمَعًا» مصدران قلبيّان منصوبان على أنّهما مفعولان لأجله، وهما مجرّدان من «أل» والإضافة. وقد بيّنا سبب دعائهم ربَّهم، وهو الخوف والطمع.</p>
+<button class="trans-btn" onclick="toggleTranslation('t-l4', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l4">Masdar pada bentuk ini tidak diawali «أل» dan tidak menjadi mudhaf. Bentuk seperti ini pada umumnya dibaca nashab. Dalam ayat tersebut, «خَوْفًا» dan «طَمَعًا» adalah dua masdar qalbi yang manshub sebagai maf'ul li-ajlih. Keduanya menjelaskan alasan mereka berdoa kepada Tuhan, yaitu rasa takut dan harapan.</div>
+</div>
+<div class="example"><b>٢. المقترن بـ«أل»</b>
+<p class="arabic">هو المصدر الذي تدخل عليه «أل»، والأكثر فيه أن يُجرَّ بحرف جرٍّ يفيد التعليل.</p>
+<p class="arabic">المثال: سافرتُ لِ<strong>لرغبةِ</strong> في العلم.</p>
+<p class="arabic">الشرح: اقترن المصدر «الرغبة» بـ«أل»، ولذلك جُرَّ في المثال باللام التي تفيد التعليل. و«الرغبةِ» اسم مجرور باللام، والجار والمجرور في محل نصب مفعول لأجله؛ لأن الرغبة في العلم هي سبب السفر.</p>
+<button class="trans-btn" onclick="toggleTranslation('t-l5', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l5">Masdar yang disertai «أل» pada umumnya dijarkan dengan huruf jar yang bermakna sebab. Dalam kalimat ini, «الرغبةِ» didahului lam ta'lil sehingga majrur. Gabungan «للرغبة» berkedudukan sebagai keterangan sebab atau tujuan bepergian, yaitu keinginan untuk menuntut ilmu.</div>
+</div>
+<div class="example"><b>٣. المضاف</b>
+<p class="arabic">هو المصدر الذي يُضاف إلى اسمٍ بعده، ويجوز فيه النصب أو الجر بحرف جرٍّ يفيد التعليل.</p>
+<p class="arabic">قال تعالى: ﴿يُنْفِقُونَ أَمْوَالَهُمُ <strong>ابْتِغَاءَ</strong> مَرْضَاتِ اللَّهِ﴾ [البقرة: ٢٦٥].</p>
+<p class="arabic">الشرح: «ابْتِغَاءَ» مفعول لأجله منصوب، وهو مضاف، و«مَرْضَاتِ» مضاف إليه مجرور. وسبب إنفاقهم أموالهم هو طلب مرضاة الله.</p>
+<p class="arabic">وقال تعالى: ﴿وَإِنَّ مِنْهَا لَمَا يَهْبِطُ <strong>مِنْ خَشْيَةِ</strong> اللَّهِ﴾ [البقرة: ٧٤].</p>
+<p class="arabic">الشرح: «خَشْيَةِ» مصدر مضاف إلى لفظ الجلالة، وهو مجرور بـ«مِنْ»، والجار والمجرور في محل نصب مفعول لأجله. وسبب هبوط الحجارة هو الخشية من الله.</p>
+<button class="trans-btn" onclick="toggleTranslation('t-l6', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l6">Masdar mudhaf adalah masdar yang disandarkan kepada isim setelahnya. Bentuk ini boleh dibaca nashab atau didahului huruf jar sehingga majrur. Pada ayat pertama, «ابْتِغَاءَ» manshub dan menjadi mudhaf, sedangkan «مَرْضَاتِ» menjadi mudhaf ilaih. Pada ayat kedua, «خَشْيَةِ» menjadi mudhaf kepada lafaz Allah dan majrur karena didahului «مِنْ». Kedua contoh menjelaskan sebab: mencari rida Allah dan rasa takut kepada-Nya.</div>
+</div>
+</div>
+<div class="card content-card"><h3>أحكام المفعول لأجله</h3>
+<div class="example"><b>١. النصب</b><p class="arabic">الأصل في المفعول لأجله أن يكون منصوبًا إذا كان مصدرًا قلبيًّا مجرّدًا من «أل» والإضافة، ومشتركًا مع الفعل في الزمان والفاعل.</p><p class="arabic">مثال: جِئْتُ <strong>إِكْرَامًا</strong> لَكُمْ.</p><p class="arabic">الشرح: «إِكْرَامًا» مصدر قلبي مجرّد من «أل» والإضافة، وقد اتحد مع الفعل في الفاعل والزمان؛ لذلك جاء منصوبًا على أنّه مفعول لأجله.</p><button class="trans-btn" onclick="toggleTranslation('t-l7', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l7">Hukum asal maf'ul li-ajlih adalah nashab jika berupa masdar qalbi, tidak memakai «أل», bukan mudhaf, serta memiliki kesamaan pelaku dan waktu dengan fi'il. Pada contoh «إِكْرَامًا», kata tersebut manshub karena menjelaskan alasan datang.</div></div>
+<div class="example"><b>٢. الجر بحرف الجر</b><p class="arabic">يجوز جرُّ المفعول لأجله بحرف جرٍّ يفيد التعليل، مثل اللام و«مِنْ».</p><p class="arabic">مثال: سافرتُ <strong>لِلرَّغْبَةِ</strong> في العلم.</p><p class="arabic">الشرح: دخلت اللام على المصدر لتبيّن سبب السفر، فصارت «الرغبةِ» مجرورةً باللام، والجار والمجرور في محل نصب مفعول لأجله.</p><button class="trans-btn" onclick="toggleTranslation('t-l8', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l8">Maf'ul li-ajlih boleh dijarkan dengan huruf jar yang menunjukkan sebab, seperti لام dan مِنْ. Pada contoh ini, lam masuk pada masdar «الرغبة», sehingga kata tersebut majrur. Gabungan jar-majrur berkedudukan sebagai maf'ul li-ajlih.</div></div>
+<div class="example"><b>٣. إذا كان مقترنًا بـ«أل»</b><p class="arabic">الأكثر في المصدر المقترن بـ«أل» أن يُجرَّ بحرف جرٍّ، ولا يُنصب مباشرةً في الأغلب.</p><p class="arabic">مثال: سافرتُ لِلرَّغْبَةِ في العلم.</p><p class="arabic">الشرح: لما اقترن المصدر «الرغبة» بـ«أل»، كان الأكثر استعماله مجرورًا بحرف الجر، وهو اللام في هذا المثال.</p><button class="trans-btn" onclick="toggleTranslation('t-l9', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l9">Jika masdar disertai «أل», bentuk yang paling sering digunakan adalah majrur dengan huruf jar dan bukan manshub secara langsung. Pada contoh ini, «الرغبة» dijarkan dengan huruf lam.</div></div>
+<div class="example"><b>٤. إذا كان مضافًا</b><p class="arabic">إذا كان المفعول لأجله مضافًا، جاز فيه النصب والجر بحرف جرٍّ يفيد التعليل.</p><p class="arabic">مثال النصب: أُنْفِقُ أَمْوَالِي <strong>ابْتِغَاءَ</strong> مَرْضَاةِ اللَّهِ.</p><p class="arabic">ومثال الجر: يَهْبِطُ الْحَجَرُ <strong>مِنْ خَشْيَةِ</strong> اللَّهِ.</p><p class="arabic">الشرح: في المثال الأول جاء المصدر المضاف منصوبًا، وفي المثال الثاني سُبق المصدر المضاف بحرف الجر «مِنْ» فجاء مجرورًا. وكلاهما يبيّن سبب الفعل.</p><button class="trans-btn" onclick="toggleTranslation('t-l10', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l10">Jika maf'ul li-ajlih berbentuk mudhaf, ia boleh dibaca nashab atau jar dengan huruf jar. Pada contoh pertama, «ابْتِغَاءَ» manshub. Pada contoh kedua, «خَشْيَةِ» majrur karena didahului «مِنْ». Keduanya tetap menjelaskan sebab terjadinya perbuatan.</div></div>
+</div>
+<div class="card content-card"><h3>أمثلة وإعرابها</h3>
+<div class="example"><p class="arabic">جِئْتُ <strong>إِكْرَامًا</strong> لَكُمْ.</p><p class="arabic">الإعراب: «إِكْرَامًا» مفعول لأجله منصوب وعلامة نصبه الفتحة الظاهرة على آخره.</p><button class="trans-btn" onclick="toggleTranslation('t-l11', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l11">Aku datang untuk menghormati kalian. «إِكْرَامًا» adalah maf'ul li-ajlih manshub dengan tanda fathah yang tampak di akhirnya.</div></div>
+<div class="example"><p class="arabic">﴿وَلَا تَقْتُلُوا أَوْلَادَكُمْ <strong>خَشْيَةَ</strong> إِمْلَاقٍ﴾</p><p class="arabic">الإعراب: «خَشْيَةَ» مفعول لأجله منصوب بالفتحة، وهو مضاف. و«إِمْلَاقٍ» مضاف إليه مجرور بالكسرة.</p><button class="trans-btn" onclick="toggleTranslation('t-l12', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-l12">«خَشْيَةَ» adalah maf'ul li-ajlih manshub dengan fathah dan menjadi mudhaf. «إِمْلَاقٍ» adalah mudhaf ilaih majrur dengan kasrah.</div></div>
+</div>
+<div class="footer-nav"><button class="btn outline" onclick="go('map')">السابق</button><button class="btn" onclick="go('fiih')">التالي: المفعول فيه</button></div>
+</section>
+<section class="page" id="fiih">
+<h2 class="section-title">المفعول فيه (الظرف)</h2>
+<div class="card content-card"><h3>التعريفات عند العلماء</h3>
+<div class="example"><b>١. التعريف الأول</b><p class="arabic">المفعول فيه (ويسمى ظرفًا) هو كل اسم زمان أو مكان مضمن معنى «في» لكونه مذكورًا لواقع فيه من فعل، أو شبهه.</p><p class="source-note">المرجع: شرح ابن الناظم على ألفية ابن مالك، ص ٢٠٠.</p><button class="trans-btn" onclick="toggleTranslation('t-f1a', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f1a">Maf'ul fih (disebut juga zharaf) adalah setiap isim yang menunjukkan waktu atau tempat, mengandung makna «في» (di/pada), dan disebutkan untuk menerangkan tempat atau waktu terjadinya suatu fi'il atau sesuatu yang menyerupainya.</div></div>
+<div class="example"><b>٢. التعريف الثاني</b><p class="arabic">المفعول فيه (ويسمى ظرفًا) هو اسم ينتصب على تقدير «في»، يُذكر لبيان زمان الفعل أو مكانه.</p><p class="source-note">المرجع: جامع الدروس العربية، الجزء الثالث، ص ٤٨.</p><button class="trans-btn" onclick="toggleTranslation('t-f1b', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f1b">Maf'ul fih (disebut juga zharaf) adalah isim yang dibaca nashab dengan perkiraan makna «في» dan disebutkan untuk menjelaskan waktu atau tempat terjadinya fi'il.</div></div>
+<div class="example"><b>٣. التعريف الثالث</b><p class="arabic">الظرف بنوعيه هو اسم منصوب يدل على زمان أو مكان، ويتضمن معنى «في» باطراد.</p><p class="source-note">المرجع: النحو الوافي، الجزء الثاني، ص ٢٣٦.</p><button class="trans-btn" onclick="toggleTranslation('t-f1c', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f1c">Zharaf, baik zharaf zaman maupun makan, adalah isim yang dibaca nashab, menunjukkan waktu atau tempat, dan secara konsisten mengandung makna «في».</div></div>
+<div class="example"><b>الخلاصة</b><p class="arabic">بناءً على هذه التعريفات، يمكن القول إن المفعول فيه اسمٌ منصوبٌ يدلّ على زمان وقوع الفعل أو مكانه، ويتضمن معنى حرف الجر «في» تقديرًا، وينقسم إلى ظرف زمان وظرف مكان.</p><button class="trans-btn" onclick="toggleTranslation('t-f1d', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f1d">Berdasarkan ketiga definisi tersebut, dapat disimpulkan bahwa maf'ul fih adalah isim yang dibaca nashab untuk menunjukkan waktu atau tempat terjadinya fi'il dan mengandung makna huruf jar «في» secara tersirat. Maf'ul fih terbagi menjadi zharaf zaman (keterangan waktu) dan zharaf makan (keterangan tempat).</div></div>
+</div>
+<div class="two">
+<div class="card content-card"><h3>١. ظرف الزمان</h3><p class="arabic">هو ما دلّ على وقتٍ وقع فيه الحدث.</p><p class="arabic">مثال: سافرتُ <strong>يَوْمَ</strong> الْجُمُعَةِ.</p><p class="arabic">الشرح: «يَوْمَ» يدلّ على وقت السفر، ويجيب عن سؤال: متى وقع السفر؟ وهو مفعول فيه، ظرف زمان منصوب بالفتحة، وهو مضاف، و«الجمعةِ» مضاف إليه مجرور بالكسرة.</p><button class="trans-btn" onclick="toggleTranslation('t-f2', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f2">Zharaf zaman adalah isim yang menunjukkan waktu terjadinya perbuatan. «يَوْمَ» menjawab pertanyaan kapan perjalanan terjadi. Kata ini menjadi maf'ul fih/ظرف زمان manshub dengan fathah dan menjadi mudhaf, sedangkan «الجمعةِ» menjadi mudhaf ilaih majrur.</div></div>
+<div class="card content-card"><h3>٢. ظرف المكان</h3><p class="arabic">هو ما دلّ على مكانٍ وقع فيه الحدث.</p><p class="arabic">مثال: جلستُ <strong>أَمَامَ</strong> الْبَيْتِ.</p><p class="arabic">الشرح: «أَمَامَ» يدلّ على مكان الجلوس، ويجيب عن سؤال: أين وقع الجلوس؟ وهو مفعول فيه، ظرف مكان منصوب بالفتحة، وهو مضاف، و«البيتِ» مضاف إليه مجرور بالكسرة.</p><button class="trans-btn" onclick="toggleTranslation('t-f3', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f3">Zharaf makan adalah isim yang menunjukkan tempat terjadinya perbuatan. «أَمَامَ» menjawab pertanyaan di mana kegiatan duduk berlangsung. Kata ini menjadi maf'ul fih/ظرف مكان manshub dengan fathah dan menjadi mudhaf, sedangkan «البيتِ» menjadi mudhaf ilaih majrur.</div></div>
+</div>
+<div class="card content-card"><h3>أقسام الظرف باعتبار نوعه</h3>
+<div class="example"><b>١. ظرف الزمان</b><p class="arabic">هو الاسم الذي يدلّ على وقت وقوع الحدث.</p><p class="arabic">قال تعالى: ﴿سُبْحَانَ الَّذِي أَسْرَى بِعَبْدِهِ <strong>لَيْلًا</strong>﴾ [الإسراء: ١].</p><p class="arabic">الشرح: كلمة «لَيْلًا» تدلّ على وقت وقوع الإسراء، أي في الليل، ولذلك تُعرب ظرف زمان منصوبًا وعلامة نصبه الفتحة الظاهرة.</p><button class="trans-btn" onclick="toggleTranslation('t-f4', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f4">Zharaf zaman menunjukkan waktu terjadinya perbuatan. Dalam ayat ini, «لَيْلًا» menunjukkan waktu peristiwa Isra, yaitu malam hari. Kata tersebut dii'rabkan sebagai zharaf zaman manshub dengan fathah.</div></div>
+<div class="example"><b>٢. ظرف المكان</b><p class="arabic">هو الاسم الذي يدلّ على المكان الذي وقع فيه الحدث.</p><p class="arabic">قال تعالى: ﴿وَكَانَ <strong>وَرَاءَهُمْ</strong> مَلِكٌ يَأْخُذُ كُلَّ سَفِينَةٍ غَصْبًا﴾ [الكهف: ٧٩].</p><p class="arabic">الشرح: لفظ «وَرَاءَ» يدلّ على مكانٍ خلفهم، ويجيب عن سؤال: أين كان الملك؟ وهو ظرف مكان منصوب، وهو مضاف، والهاء مضاف إليه.</p><button class="trans-btn" onclick="toggleTranslation('t-f5', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f5">Zharaf makan menunjukkan tempat terjadinya perbuatan. Lafaz «وَرَاءَ» menunjukkan tempat di belakang mereka dan menjawab pertanyaan di mana raja berada. Kata «وَرَاءَ» adalah zharaf makan manshub dan menjadi mudhaf.</div></div>
+</div>
+<div class="card content-card"><h3>أقسام الظرف باعتبار الإبهام والتحديد</h3>
+<div class="example"><b>١. الظرف المبهم</b><p class="arabic">هو ما دلّ على مقدارٍ غير معيّن من الزمان أو المكان.</p><p class="arabic">أ- الزمان المبهم: مثل أبد، وأمد، وحين، ووقت، وزمان.</p><p class="arabic">قال تعالى: ﴿فَسُبْحَانَ اللَّهِ <strong>حِينَ</strong> تُمْسُونَ وَحِينَ تُصْبِحُونَ﴾ [الروم: ١٧].</p><p class="arabic">الشرح: «حِينَ» يدلّ على وقت غير محدّد تحديدًا دقيقًا، ولذلك يُعدّ ظرف زمان مبهمًا.</p><p class="arabic">ب- المكان المبهم: مثل الجهات الست: أمام، وراء، يمين، يسار، فوق، وتحت؛ وكذلك المقادير، وجانب، ومكان، وناحية، وجهة.</p><p class="arabic">قال تعالى: ﴿يَدُ اللَّهِ <strong>فَوْقَ</strong> أَيْدِيهِمْ﴾ [الفتح: ١٠].</p><p class="arabic">الشرح: «فَوْقَ» يدلّ على جهة العلو، ولا يحدّد مكانًا ذا حدودٍ مضبوطة؛ ولذلك هو ظرف مكان مبهم.</p><button class="trans-btn" onclick="toggleTranslation('t-f6', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f6">Zharaf mubham menunjukkan ukuran waktu atau tempat yang belum ditentukan secara pasti. A) Waktu mubham: seperti «حين» (suatu waktu), «أبد», «أمد», «وقت», dan «زمان». Dalam ayat, «حِينَ» menunjukkan waktu yang tidak ditentukan secara terperinci. B) Tempat mubham: seperti enam arah (depan, belakang, kanan, kiri, atas, bawah), ukuran jarak, sisi, tempat, kawasan, dan arah. Dalam ayat, «فَوْقَ» menunjukkan arah atas tanpa batas tempat yang terperinci.</div></div>
+<div class="example"><b>٢. الظرف المحدود (المؤقّت أو المختصّ)</b><p class="arabic">هو ما دلّ على وقتٍ أو مكانٍ معيّنٍ محدود.</p><p class="arabic">أ- الزمان المحدود: مثل ساعة، ويوم، وليلة، وأسبوع، وشهر، وسنة، وعام، وأسماء الشهور والفصول وأيام الأسبوع.</p><p class="arabic">قال تعالى: ﴿فَلَبِثَ فِيهِمْ <strong>أَلْفَ سَنَةٍ</strong> إِلَّا خَمْسِينَ عَامًا﴾ [العنكبوت: ١٤].</p><p class="arabic">الشرح: «أَلْفَ سَنَةٍ» يدلّ على مدة زمنية مقدّرة ومحدّدة، ولذلك هو مثال للزمان المحدود.</p><p class="arabic">ب- المكان المحدود: مثل دار، ومدرسة، ومكتب، ومسجد، وبلد، وأسماء البلاد والقرى والجبال والأنهار والبحار.</p><p class="arabic">قال تعالى: ﴿فَأَصْبَحَ فِي <strong>الْمَدِينَةِ</strong> خَائِفًا يَتَرَقَّبُ﴾ [القصص: ١٨].</p><p class="arabic">الشرح: «الْمَدِينَةِ» تدلّ على مكان معيّن معروف، ولذلك هي مثال للمكان المحدود.</p><button class="trans-btn" onclick="toggleTranslation('t-f7', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f7">Zharaf mahdud menunjukkan waktu atau tempat yang sudah tertentu dan terbatas. A) Waktu mahdud: seperti jam, hari, malam, minggu, bulan, tahun, nama bulan, musim, dan hari dalam pekan. «أَلْفَ سَنَةٍ» menunjukkan rentang waktu yang terukur. B) Tempat mahdud: seperti rumah, sekolah, kantor, masjid, negeri, serta nama kota, desa, gunung, sungai, dan laut. «الْمَدِينَةِ» menunjukkan tempat tertentu, yaitu kota.</div></div>
+</div>
+<div class="card content-card"><h3>أحكام الظرف باعتبار الإبهام والتحديد</h3>
+<div class="example"><b>١. حكم ظرف الزمان</b><p class="arabic">يُنصب ظرف الزمان مطلقًا، سواء أكان مبهمًا أم محدودًا، بشرط أن يتضمّن معنى «في». أمّا إذا لم يتضمّن هذا المعنى، فيكون إعرابه بحسب العامل.</p><p class="arabic">مثال الظرف: سافرتُ <strong>يَوْمَ</strong> الْجُمُعَةِ. ومثال غير الظرف: جاء <strong>يَوْمُ</strong> الْخَمِيسِ.</p><p class="arabic">الشرح: «يَوْمَ» في المثال الأول تضمّن معنى «في» وبيّن وقت السفر، فنُصب ظرف زمان. أمّا «يَوْمُ» في المثال الثاني فلم يتضمّن معنى الظرفية، بل وقع فاعلًا للفعل «جاء»، ولذلك رُفع.</p><button class="trans-btn" onclick="toggleTranslation('t-f8', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f8">Zharaf zaman dibaca nashab, baik mubham maupun mahdud, selama mengandung makna «في». Jika tidak mengandung makna tersebut, i'rab mengikuti kedudukan dalam kalimat. Pada «سافرتُ يَوْمَ الْجُمُعَةِ», «يَوْمَ» adalah zharaf zaman manshub. Pada «جاء يَوْمُ الْخَمِيسِ», «يَوْمُ» menjadi fa'il sehingga dibaca rafa', bukan maf'ul fih.</div></div>
+<div class="example"><b>٢. حكم ظرف المكان المحدود غير المشتق</b><p class="arabic">ظرف المكان المحدود غير المشتق لا يجوز نصبه على الظرفية، بل يجب جرّه بحرف الجر «في».</p><p class="arabic">مثال: جلستُ <strong>فِي الدَّارِ</strong>.</p><p class="arabic">الشرح: «الدَّارِ» مكان محدود غير مشتق، ولذلك لم يُنصب على الظرفية، بل سُبق بحرف الجر «في» وصار اسمًا مجرورًا.</p><button class="trans-btn" onclick="toggleTranslation('t-f9', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f9">Zharaf makan mahdud yang bukan isim musytaq tidak boleh langsung dibaca nashab sebagai zharaf. Ia harus didahului huruf jar «في». Pada contoh «في الدار», kata «الدار» menjadi isim majrur karena didahului «في».</div></div>
+<div class="example"><b>٣. حكم ظرف المكان المحدود المشتق</b><p class="arabic">ظرف المكان المحدود المشتق يجوز نصبه على الظرفية بالفعل المشتق منه.</p><p class="arabic">مثال: جلستُ <strong>مَجْلِسَ</strong> أَهْلِ الْفَضْلِ.</p><p class="arabic">الشرح: «مَجْلِسَ» ظرف مكان محدود مشتق من الفعل «جلس»، وقد نُصب على الظرفية لمناسبته للفعل المشتق منه.</p><button class="trans-btn" onclick="toggleTranslation('t-f10', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f10">Zharaf makan mahdud yang berbentuk isim musytaq boleh dibaca nashab sebagai zharaf apabila sesuai dengan fi'il asalnya. Pada contoh ini, «مَجْلِسَ» berasal dari «جلس» dan digunakan sebagai zharaf makan manshub.</div></div>
+<div class="example"><b>٤. استثناء بعض ظروف المكان المحدودة غير المشتقة</b><p class="arabic">يجوز أن يأتي بعض ظرف المكان المحدود غير المشتق منصوبًا بعد الأفعال: «دخل»، و«نزل»، و«سكن».</p><p class="arabic">مثال: دَخَلْتُ <strong>الْمَدِينَةَ</strong>.</p><p class="arabic">الشرح: وردت «الْمَدِينَةَ» بعد الفعل «دخل» منصوبةً، ولكن إعرابها في هذا المثال مفعول به، وليس مفعولًا فيه.</p><button class="trans-btn" onclick="toggleTranslation('t-f11', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f11">Ada pengecualian: sebagian zharaf makan mahdud yang bukan musytaq dapat muncul dalam bentuk manshub setelah fi'il «دخل», «نزل», dan «سكن». Namun pada contoh «دخلت المدينةَ», kata «المدينةَ» dii'rabkan sebagai maf'ul bih, bukan maf'ul fih.</div></div>
+</div>
+<div class="card content-card"><h3>أقسام الظرف باعتبار التصرّف</h3>
+<div class="example"><b>١. الظرف المتصرّف</b><p class="arabic">هو ما يُستعمل ظرفًا وغير ظرف، فيقع مبتدأ أو خبرًا أو فاعلًا أو مفعولًا به بحسب موقعه في الجملة.</p><p class="arabic">ومن ألفاظه: شهر، ويوم، وسنة، وليل.</p><p class="arabic">قال تعالى: ﴿<strong>يَوْمَ</strong> يَجْمَعُ اللَّهُ الرُّسُلَ﴾ [المائدة: ١٠٩]. وقال تعالى: ﴿إِنَّ <strong>يَوْمَ</strong> الْفَصْلِ مِيقَاتُهُمْ أَجْمَعِينَ﴾ [الدخان: ٤٠].</p><p class="arabic">الشرح: لفظ «يَوْم» في المثال الأول مستعمل ظرفًا، أمّا في المثال الثاني فهو اسم «إنّ» منصوب، وليس ظرفًا. ولأن هذا اللفظ يُستعمل ظرفًا وغير ظرف، سُمّي متصرّفًا.</p><button class="trans-btn" onclick="toggleTranslation('t-f12', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f12">Zharaf mutasharrif adalah lafaz yang dapat digunakan sebagai zharaf maupun bukan zharaf, misalnya sebagai mubtada', khabar, fa'il, atau maf'ul bih sesuai posisinya. Contohnya «يوم». Pada ayat pertama, «يوم» digunakan sebagai zharaf. Pada ayat kedua, «يوم» menjadi isim «إنّ» yang manshub, bukan zharaf. Karena dapat menempati fungsi berbeda, lafaz ini disebut mutasharrif.</div></div>
+<div class="example"><b>٢. الظرف غير المتصرّف</b><p class="arabic">هو ما لا يخرج عن الظرفية، وينقسم إلى نوعين:</p><p class="arabic">أ- ما يلزم النصب على الظرفية دائمًا، مثل: قطّ، وعوض، وبين، وبينما، وإذا، وأيّان، وأنّى.</p><p class="arabic">مثال: مَا فَعَلْتُهُ <strong>قَطُّ</strong>. وقال تعالى: ﴿وَالنَّجْمِ <strong>إِذَا</strong> هَوَى﴾ [النجم: ١].</p><p class="arabic">الشرح: «قَطُّ» و«إِذَا» من الألفاظ التي تلزم الظرفية، فلا تُستعملان في المثالين مبتدأ أو فاعلًا، بل تأتيان ظرفين.</p><p class="arabic">ب- ما يجوز فيه النصب على الظرفية أو الجر بحروف جرٍّ معيّنة، مثل: قبل، وبعد، وفوق، وتحت، ولدى، ولدُن، وعند، ومتى، وأين، وهنا، وحيث، والآن.</p><p class="arabic">قال تعالى: ﴿لِلَّهِ الْأَمْرُ <strong>مِنْ قَبْلُ وَمِنْ بَعْدُ</strong>﴾ [الروم: ٤].</p><p class="arabic">الشرح: هذه الألفاظ يجوز أن تُنصب على الظرفية، كما يجوز جرّها بحروف جرٍّ مخصوصة، مثل «مِنْ» في «مِنْ قَبْلُ» و«مِنْ بَعْدُ».</p><button class="trans-btn" onclick="toggleTranslation('t-f13', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-f13">Zharaf ghairu mutasharrif adalah lafaz yang tidak keluar dari fungsi zharaf. Jenisnya dua: A) Lafaz yang selalu manshub sebagai zharaf, seperti «قطّ» dan «إذا». Keduanya digunakan sebagai zharaf, bukan mubtada' atau fa'il. B) Lafaz yang boleh manshub sebagai zharaf atau majrur dengan huruf jar tertentu, seperti «قبل», «بعد», «فوق», «تحت», «عند», dan «لدى». Pada ayat «مِنْ قَبْلُ وَمِنْ بَعْدُ», kata «قبل» dan «بعد» didahului huruf jar «مِنْ».</div></div>
+</div>
+<div class="footer-nav"><button class="btn outline" onclick="go('liajlih')">السابق</button><button class="btn" onclick="go('compare')">التالي: المقارنة</button></div>
+</section>
+<section class="page" id="compare">
+<h2 class="section-title">المقارنة بين المفعول لأجله والمفعول فيه</h2>
+<table><thead><tr><th>وجه المقارنة</th><th>المفعول لأجله</th><th>المفعول فيه</th></tr></thead><tbody>
+<tr><th>التعريف</th><td>مصدر يذكر علةً لوقوع الفعل.</td><td>اسم زمان أو مكان يتضمن معنى «في».</td></tr>
+<tr><th>الوظيفة النحوية</th><td>بيان سبب الفعل أو علته.</td><td>بيان زمان الفعل أو مكانه.</td></tr>
+<tr><th>المعنى</th><td>لماذا وقع الفعل؟</td><td>متى وقع الفعل؟ أو أين وقع؟</td></tr>
+<tr><th>مثال</th><td class="arabic">جِئْتُ إِكْرَامًا لَكُمْ.</td><td class="arabic">سافرتُ يومَ الجمعةِ.</td></tr>
+<tr><th>الإعراب</th><td>«إكرامًا»: مفعول لأجله منصوب بالفتحة.</td><td>«يومَ»: مفعول فيه ظرف زمان منصوب بالفتحة.</td></tr>
+</tbody></table>
+<button class="trans-btn" onclick="toggleTranslation('t-c1', this)">ترجمة إلى الإندونيسية</button><div class="translation" id="t-c1">Maf‘ul li-ajlih menjelaskan alasan terjadinya perbuatan (mengapa?), sedangkan maf‘ul fih menjelaskan waktu atau tempat terjadinya perbuatan (kapan/di mana?). Keduanya termasuk unsur yang menjelaskan fi‘il, tetapi fungsi maknanya berbeda.</div>
+<div class="footer-nav"><button class="btn outline" onclick="go('fiih')">السابق</button><button class="btn" onclick="go('practice')">التالي: التدريبات</button></div>
+</section>
+<section class="page" id="practice">
+<h2 class="section-title">التدريبات التطبيقية</h2><p class="sub">أجب عن التدريبات الآتية بنفسك، واكتب إجاباتك في دفترك.</p>
+<div class="card content-card"><h3>أ. عيّن إعراب الكلمة المكتوبة بالخط الغليظ</h3>
+<ol><li class="arabic">﴿يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِم مِّنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ﴾ <br/><b>حَذَرَ</b></li>
+<li class="arabic">﴿وَالَّذِينَ يُنْفِقُونَ أَمْوَالَهُمْ رِئَاءَ النَّاسِ﴾ <br/><b>رِئَاءَ</b></li>
+<li class="arabic">﴿وَيَدْعُونَنَا رَغَبًا وَرَهَبًا﴾ <br/><b>رَغَبًا</b></li>
+<li class="arabic">﴿فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ﴾ <br/><b>شَطْرَ</b></li>
+<li class="arabic">﴿وَالسَّلَامُ عَلَيَّ يَوْمَ وُلِدْتُ﴾ <br/><b>يَوْمَ</b></li></ol>
+
+</div>
+<div class="card content-card"><h3>ب. أعرب الجمل الآتية إعرابًا كاملًا</h3>
+<ol><li class="arabic">وَقَفَ الطَّالِبُ احْتِرَامًا لِلْأُسْتَاذِ.</li><li class="arabic">جَلَسَ الضَّيْفُ أَمَامَ الْبَابِ.</li><li class="arabic">سَافَرَ الْمُدِيرُ يَوْمَ الْخَمِيسِ.</li><li class="arabic">ذَاكَرَ التِّلْمِيذُ دُرُوسَهُ رَغْبَةً فِي النَّجَاحِ.</li><li class="arabic">انْتَظَرْتُ صَدِيقِي سَاعَتَيْنِ.</li></ol>
+
+</div>
+<div class="card content-card"><h3>ج. كوّن جملًا حسب المطلوب</h3><ol><li>كوّن جملة فيها ظرف مكان من نوع المحدود.</li><li>كوّن جملة فيها مفعول لأجله من نوع المضاف.</li><li>كوّن جملة فيها ظرف زمان من نوع المبهم.</li><li>كوّن جملة فيها مفعول لأجله مقترن بـ«أل».</li><li>كوّن جملة فيها ظرف مكان من نوع المبهم.</li></ol><p class="muted">اكتب إجاباتك في دفترك، ثم راجع الأمثلة والتقسيمات في الدرس.</p></div>
+<div class="footer-nav"><button class="btn outline" onclick="go('compare')">السابق</button><button class="btn" onclick="startQuiz()">ابدأ الاختبار</button></div>
+</section>
+<section class="page" id="quiz">
+<h2 class="section-title">الاختبار النهائي</h2><p class="sub">اختر إجابة واحدة لكل سؤال، ثم انتقل إلى السؤال التالي.</p>
+<div class="card">
+<div style="display:flex;justify-content:space-between"><b id="qcount">السؤال ١ من ٨</b><span class="pill">اختبار تفاعلي</span></div>
+<div class="progress"><span id="bar"></span></div>
+<div class="quiz-q" id="qtext"></div><div id="opts"></div>
+<div class="feedback" id="feed"></div>
+<div class="footer-nav"><button class="btn outline" id="prevQ" onclick="prevQuestion()">السابق</button><button class="btn" id="nextQ" onclick="nextQuestion()">التالي</button></div>
+<div class="hidden" id="result"></div>
+</div>
+</section>
+<section class="page" id="summary">
+<h2 class="section-title">الخلاصة</h2>
+<div class="card content-card"><h3>المفعول لأجله</h3><ul><li>مصدر يبيّن سبب وقوع الفعل.</li><li>الأصل فيه النصب إذا كان مصدرًا قلبيًا مجردًا من «أل» والإضافة، وشارك الفعل في الزمان والفاعل.</li><li>المقترن بـ«أل» الأكثر فيه الجر بحرف جر.</li><li>المضاف يجوز فيه النصب والجر بحرف جر.</li><li>قد يكون صريحًا أو غير صريح.</li></ul></div>
+<div class="card content-card"><h3>المفعول فيه</h3><ul><li>اسم زمان أو مكان يتضمن معنى «في» ويبيّن زمان الفعل أو مكانه.</li><li>ينقسم إلى ظرف زمان وظرف مكان.</li><li>من تقسيماته: المبهم والمحدود، والمتصرف وغير المتصرف.</li><li>ظرف الزمان ينصب إذا تضمن معنى «في».</li><li>لظرف المكان المحدود أحكام تختلف باختلاف كونه مشتقًا أو غير مشتق.</li></ul></div>
+<div class="footer-nav"><button class="btn outline" onclick="go('practice')">السابق</button><button class="btn" onclick="go('refs')">التالي: المراجع</button></div>
+</section>
+<section class="page" id="refs">
+<h2 class="section-title">المراجع</h2>
+<div class="card"><ol>
+<li>شرح ابن الناظم على ألفية ابن مالك.</li>
+<li>جامع الدروس العربية، الجزء الثالث.</li>
+<li>الآجرومية، باب المفعول من أجله.</li>
+<li>النحو الوافي، الجزء الثاني.</li>
+<li>الغلاييني، جامع الدروس العربية، الجزء الثالث، ص ٤٨.</li>
+</ol><p class="muted">هذه المراجع هي المذكورة في المادة التعليمية المرفقة.</p></div>
+<div class="footer-nav"><button class="btn outline" onclick="go('summary')">السابق</button><button class="btn" onclick="go('menu')">العودة إلى القائمة</button></div>
+</section>
+</main>
+</div>
+<script>
+const pages=['home','menu','map','liajlih','fiih','compare','practice','quiz','summary','refs'];
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function toggle(id){const el=document.getElementById(id);if(!el)return;const isOpen=el.classList.contains('show');if(isOpen){el.classList.remove('show');el.classList.add('hidden');}else{el.classList.remove('hidden');el.classList.add('show');}}
+function toggleTranslation(id,button){const el=document.getElementById(id);if(!el)return;const opening=el.style.display!=='block';el.style.display=opening?'block':'none';button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'إخفاء الترجمة':'ترجمة إلى الإندونيسية';}
+function setupLessonTabs(sectionId, heading){
+ const section=document.getElementById(sectionId); if(!section)return;
+ const title=section.querySelector('.section-title');
+ const cards=[...section.querySelectorAll(':scope > .content-card')];
+ const two=section.querySelector(':scope > .two');
+ if(!cards.length)return;
+ const defs=cards[0];
+ let examples=sectionId==='fiih' ? null : cards[4];
+ const types=document.createElement('div'); types.className='card content-card';
+ const typeTitle=document.createElement('h3');
+ typeTitle.textContent=sectionId==='liajlih'?'أنواع المفعول لأجله':'أنواع المفعول فيه';
+ types.appendChild(typeTitle);
+ const rulings=sectionId==='liajlih'?cards[3]:cards[3];
+ if(sectionId==='liajlih'){
+   [cards[1],cards[2]].forEach(c=>{while(c.firstChild)types.appendChild(c.firstChild);c.remove();});
+ }else{
+   [cards[1],cards[2],cards[4]].forEach(c=>{while(c.firstChild)types.appendChild(c.firstChild);c.remove();});
+ }
+ // The examples section for maf'ul fih contains the two concise foundational examples.
+ if(sectionId==='fiih' && two){
+   const exCard=document.createElement('div'); exCard.className='card content-card';
+   const h=document.createElement('h3');h.textContent='أمثلة المفعول فيه وإعرابها';exCard.appendChild(h);
+   [...two.children].forEach(c=>exCard.appendChild(c));
+   two.replaceWith(exCard);
+   examples=exCard;
+ }
+ const exPanel=examples;
+ const panels=[
+  {label:'التعريفات والخلاصة',node:defs},
+  {label:'الأنواع',node:types},
+  {label:'الأحكام',node:rulings},
+  {label:'الأمثلة والإعراب',node:exPanel},
+  {label:'التدريبات',action:()=>go('practice')}
+ ];
+ // Remove old tabs if this function is initialized more than once.
+ section.querySelectorAll('.lesson-tabs-wrap').forEach(n=>n.remove());
+ const wrap=document.createElement('div');wrap.className='lesson-tabs-wrap';
+ const caption=document.createElement('div');caption.className='lesson-tabs-title';caption.textContent='اختر القسم الذي تريد دراسته';wrap.appendChild(caption);
+ const nav=document.createElement('div');nav.className='lesson-tabs';wrap.appendChild(nav);
+ const content=document.createElement('div');content.className='lesson-panels';wrap.appendChild(content);
+ panels.forEach((item,i)=>{
+   const btn=document.createElement('button');btn.type='button';btn.className='lesson-tab'+(i===0?' active':'');btn.textContent=item.label;
+   btn.setAttribute('aria-pressed',String(i===0));
+   btn.addEventListener('click',()=>{
+    if(item.action){item.action();return;}
+    [...nav.children].forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i));});
+    [...content.children].forEach((el,j)=>el.style.display=j===i?'block':'none');
+   });
+   nav.appendChild(btn);
+   if(item.node){content.appendChild(item.node);item.node.style.display=i===0?'block':'none';}
+ });
+ const progress=document.createElement('div');progress.className='lesson-progress';progress.textContent='خمسة أقسام رئيسية: التعريفات، والأنواع، والأحكام، والأمثلة والإعراب، والتدريبات.';wrap.appendChild(progress);
+ if(title)title.insertAdjacentElement('afterend',wrap);else section.prepend(wrap);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+ setupLessonTabs('liajlih','المفعول لأجله');
+ setupLessonTabs('fiih','المفعول فيه');
+});
+const questions=[
+ {q:'ما تعريف المفعول لأجله؟',o:['اسم يبين زمان الفعل','مصدر يذكر علةً لوقوع الفعل','اسم يدل على مكان الفعل'],a:1,e:'المفعول لأجله مصدر يذكر علةً للحدث.'},
+ {q:'ما إعراب «إكرامًا» في: جئتُ إكرامًا لكم؟',o:['مفعول به','ظرف زمان','مفعول لأجله منصوب'],a:2,e:'«إكرامًا» مفعول لأجله منصوب بالفتحة الظاهرة.'},
+ {q:'أيّ مثال يمثل المفعول لأجله المقترن بـ«أل»؟',o:['سافرتُ للرغبةِ في العلم','جئتُ إكرامًا لكم','يدعون ربهم خوفًا'],a:0,e:'«الرغبة» مقترنة بـ«أل»، والأكثر جرّها بحرف الجر.'},
+ {q:'ما المفعول فيه؟',o:['مصدر يبين السبب','اسم زمان أو مكان يتضمن معنى «في»','اسم يدل على الفاعل'],a:1,e:'المفعول فيه اسم زمان أو مكان يبين زمان الفعل أو مكانه.'},
+ {q:'ما نوع الظرف في «سافرتُ يومَ الجمعة»؟',o:['ظرف مكان','ظرف زمان','مفعول لأجله'],a:1,e:'«يوم» يبين وقت السفر، فهو ظرف زمان.'},
+ {q:'ما إعراب «أمامَ» في: جلستُ أمامَ البيت؟',o:['مفعول فيه ظرف مكان منصوب','مفعول لأجله','مضاف إليه'],a:0,e:'«أمام» ظرف مكان منصوب وهو مضاف.'},
+ {q:'أيّ مما يأتي من ألفاظ المكان المبهم؟',o:['مدرسة','مسجد','فوق'],a:2,e:'«فوق» من الجهات الست، وهي من ألفاظ المكان المبهم.'},
+ {q:'ما حكم المفعول لأجله إذا كان مضافًا؟',o:['يجب جره فقط','يجوز نصبه أو جره بحرف جر','يجب رفعه'],a:1,e:'إذا كان مضافًا جاز فيه النصب والجر بحرف الجر.'}
+];
+let qi=0,answers=Array(questions.length).fill(null),locked=false;
+function startQuiz(){qi=0;answers=Array(questions.length).fill(null);document.getElementById('nextQ').classList.remove('hidden');document.getElementById('prevQ').classList.remove('hidden');go('quiz');renderQ();}
+function renderQ(){locked=false;let q=questions[qi];document.getElementById('qcount').textContent=`السؤال ${qi+1} من ${questions.length}`;document.getElementById('bar').style.width=((qi+1)/questions.length*100)+'%';document.getElementById('qtext').textContent=q.q;let opts=document.getElementById('opts');opts.innerHTML='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='option'+(answers[qi]===i?' selected':'');b.textContent=(i+1)+' ـ '+v;b.onclick=()=>choose(i);opts.appendChild(b)});let f=document.getElementById('feed');f.className='feedback';f.textContent='';document.getElementById('result').classList.add('hidden');document.getElementById('prevQ').disabled=qi===0;document.getElementById('nextQ').textContent=qi===questions.length-1?'عرض النتيجة':'التالي';}
+function choose(i){if(answers[qi]!==null)return;answers[qi]=i;let q=questions[qi];document.querySelectorAll('.option').forEach((b,j)=>{if(j===q.a)b.classList.add('correct');if(j===i&&i!==q.a)b.classList.add('wrong');b.disabled=true});let f=document.getElementById('feed');f.className='feedback show '+(i===q.a?'good':'bad');f.textContent=(i===q.a?'إجابة صحيحة! ':'إجابة غير صحيحة. ')+q.e;}
+function nextQuestion(){if(qi<questions.length-1){qi++;renderQ()}else showResult();}
+function prevQuestion(){if(qi>0){qi--;renderQ();if(answers[qi]!==null){let q=questions[qi];document.querySelectorAll('.option').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');if(j===answers[qi]&&answers[qi]!==q.a)b.classList.add('wrong')});let f=document.getElementById('feed');f.className='feedback show '+(answers[qi]===q.a?'good':'bad');f.textContent=(answers[qi]===q.a?'إجابة صحيحة! ':'إجابة غير صحيحة. ')+q.e;}}}
+function showResult(){let score=answers.reduce((s,a,i)=>s+(a===questions[i].a?1:0),0);document.getElementById('qtext').textContent='اكتمل الاختبار';document.getElementById('opts').innerHTML='';document.getElementById('feed').className='feedback';let r=document.getElementById('result');r.classList.remove('hidden');r.innerHTML=`<div class="rule" style="text-align:center"><div style="font-size:42px;color:var(--blue);font-weight:800">${score} / ${questions.length}</div><h3>نتيجتك النهائية</h3><p>${score===questions.length?'أحسنت! إجاباتك كلها صحيحة.':score>=5?'عمل جيد، واصل المراجعة.':'راجع الدرس وحاول مرة أخرى.'}</p><button class="btn" onclick="startQuiz()">إعادة الاختبار</button> <button class="btn outline" onclick="go('menu')">القائمة التعليمية</button></div><h3>مراجعة الإجابات</h3>`+questions.map((q,i)=>`<div class="example"><b>${i+1}. ${q.q}</b><p>الإجابة الصحيحة: ${q.o[q.a]}</p><p class="muted">${q.e}</p></div>`).join('');document.getElementById('nextQ').classList.add('hidden');document.getElementById('prevQ').classList.add('hidden');}
+</script>
+</body></html>
